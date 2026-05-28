@@ -1,0 +1,13 @@
+We kept your doctor-parent chat messages in Firestore,
+but changed them so the app first **encrypts** each message
+ and stores only the encrypted text (`cipherText`, `ivBase64`)
+ instead of plain text; then the app creates a **SHA-256
+hash** of that encrypted record, and your **Python backend**
+ automatically watches for new messages with no blockchain proof yet,
+ sends each message’s hash to your deployed **Sepolia smart
+ contract**, gets back the blockchain **transaction hash
+ (`txHash`)** and block number, and writes those back into
+  Firestore as proof that the stored message has not been
+ tampered with. So the final system gives you **privacy
+  through encryption** and **integrity/tamper-proof
+  verification through blockchain**.
